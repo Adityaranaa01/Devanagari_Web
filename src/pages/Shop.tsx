@@ -266,31 +266,19 @@ const Shop = () => {
         <div className="bg-white rounded-xl p-4 sm:p-6 lg:p-8 shadow-lg">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 text-center">
             <div className="flex items-center justify-center space-x-2">
-              <CheckCircle
-                className="text-green-500"
-                size={20}
-                className="sm:w-6 sm:h-6"
-              />
+              <CheckCircle className="text-green-500 sm:w-6 sm:h-6" size={20} />
               <span className="text-sm sm:text-base text-gray-700">
                 Free shipping on orders over ₹500
               </span>
             </div>
             <div className="flex items-center justify-center space-x-2">
-              <CheckCircle
-                className="text-green-500"
-                size={20}
-                className="sm:w-6 sm:h-6"
-              />
+              <CheckCircle className="text-green-500 sm:w-6 sm:h-6" size={20} />
               <span className="text-sm sm:text-base text-gray-700">
                 30-day money-back guarantee
               </span>
             </div>
             <div className="flex items-center justify-center space-x-2 sm:col-span-2 lg:col-span-1">
-              <CheckCircle
-                className="text-green-500"
-                size={20}
-                className="sm:w-6 sm:h-6"
-              />
+              <CheckCircle className="text-green-500 sm:w-6 sm:h-6" size={20} />
               <span className="text-sm sm:text-base text-gray-700">
                 Made from 100% natural ingredients
               </span>

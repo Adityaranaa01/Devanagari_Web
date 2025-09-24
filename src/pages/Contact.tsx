@@ -56,11 +56,7 @@ const Contact = () => {
               <div className="space-y-4 sm:space-y-6">
                 <div className="flex items-start p-4 space-x-3 bg-white shadow-lg sm:space-x-4 sm:p-6 rounded-xl">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#4A5C3D] rounded-full flex items-center justify-center flex-shrink-0">
-                    <MapPin
-                      className="text-white"
-                      size={18}
-                      className="sm:w-5 sm:h-5"
-                    />
+                    <MapPin className="text-white sm:w-5 sm:h-5" size={18} />
                   </div>
                   <div>
                     <h3 className="font-semibold text-[#4A5C3D] text-sm sm:text-base">
@@ -75,11 +71,7 @@ const Contact = () => {
 
                 <div className="flex items-start p-4 space-x-3 bg-white shadow-lg sm:space-x-4 sm:p-6 rounded-xl">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#A88B67] rounded-full flex items-center justify-center flex-shrink-0">
-                    <Mail
-                      className="text-white"
-                      size={18}
-                      className="sm:w-5 sm:h-5"
-                    />
+                    <Mail className="text-white sm:w-5 sm:h-5" size={18} />
                   </div>
                   <div>
                     <h3 className="font-semibold text-[#4A5C3D] text-sm sm:text-base">
@@ -93,11 +85,7 @@ const Contact = () => {
 
                 <div className="flex items-start p-4 space-x-3 bg-white shadow-lg sm:space-x-4 sm:p-6 rounded-xl">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#4A5C3D] rounded-full flex items-center justify-center flex-shrink-0">
-                    <Phone
-                      className="text-white"
-                      size={18}
-                      className="sm:w-5 sm:h-5"
-                    />
+                    <Phone className="text-white sm:w-5 sm:h-5" size={18} />
                   </div>
                   <div>
                     <h3 className="font-semibold text-[#4A5C3D] text-sm sm:text-base">

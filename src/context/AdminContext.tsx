@@ -6,6 +6,7 @@ import React, {
   ReactNode,
 } from "react";
 import { supabase } from "../lib/supabaseClient";
+import apiService from "../services/api";
 
 // Updated AdminContext - removed useAuth dependency to fix circular provider issues
 

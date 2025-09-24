@@ -173,39 +173,16 @@ const razorpayService = {
     }
   },
 
-  async createOrder(
-    amountInINR: number,
-    cartItems: CartItem[],
-    userEmail?: string
-  ): Promise<RazorpayOrder> {
+  async createOrder(orderData: {
+    amount: number;
+    currency?: string;
+    receipt?: string;
+    notes?: Record<string, any>;
+  }): Promise<RazorpayOrder> {
     try {
-      // Amount is already in INR, convert to paise
-      const amountInPaise = Math.round(amountInINR * 100);
-
-      const orderData = {
-        amount: amountInPaise,
-        currency: "INR",
-        receipt: `receipt_${Date.now()}`,
-        notes: {
-          user_email: userEmail,
-          items_count: cartItems.length,
-          items: JSON.stringify(
-            cartItems.map((item) => ({
-              id: item.id,
-              name: item.name,
-              quantity: item.quantity,
-              price_inr: item.price,
-            }))
-          ),
-          original_amount_inr: amountInINR,
-          created_from: "devanagari_web",
-        },
-      };
-
       console.log("📦 Creating Razorpay order:", {
-        amount_inr: amountInINR,
-        amount_paise: amountInPaise,
-        items_count: cartItems.length,
+        amount: orderData.amount,
+        currency: orderData.currency || "INR",
       });
 
       const response = await fetch(`${API_BASE_URL}/razorpay/create-order`, {

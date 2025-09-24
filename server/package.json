@@ -1,16 +1,16 @@
 {
-  "name": "server",
+  "name": "devanagari-web-server",
   "version": "1.0.0",
-  "main": "razorpay-server.js",
+  "main": "index.js",
   "scripts": {
-    "dev": "nodemon razorpay-server.js",
-    "start": "node razorpay-server.js",
-    "server": "node razorpay-server.js",
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "server": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "author": "Devanagari Web Team",
+  "license": "MIT",
+  "description": "Backend server for Devanagari Web application",
   "devDependencies": {
     "nodemon": "^3.1.10"
   },
@@ -19,8 +19,16 @@
     "dotenv": "^17.2.2",
     "express": "^5.1.0",
     "razorpay": "^2.9.6",
-    "@supabase/supabase-js": "^2.39.0"
+    "@supabase/supabase-js": "^2.39.0",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5",
+    "jsonwebtoken": "^9.0.2"
   },
-  "keywords": [],
+  "keywords": [
+    "devanagari",
+    "web",
+    "server",
+    "api"
+  ],
   "type": "commonjs"
 }

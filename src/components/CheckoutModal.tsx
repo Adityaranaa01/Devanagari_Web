@@ -19,6 +19,7 @@ import {
 } from "../services/supabase";
 import { supabase } from "../lib/supabaseClient";
 import razorpayService from "../services/razorpay";
+import apiService from "../services/api";
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -45,6 +46,9 @@ interface AddressFormData {
 
 const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose }) => {
   const { items: cartItems, totalPrice, clearCart } = useCart();
+
+  // Debug cart items structure
+  console.log("Cart items in CheckoutModal:", cartItems);
   const { user } = useAuth();
   const { showSuccess, showError, showInfo } = useNotification();
 
@@ -196,32 +200,20 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose }) => {
     }
 
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/promo/validate`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            code: promoCode,
-            orderAmount: subtotal,
-          }),
-        }
-      );
+      const response = await apiService.validatePromoCode(promoCode, subtotal);
 
-      const data = await response.json();
+      if (response.error) {
+        showError("Invalid Code", response.error);
+        return;
+      }
 
-      if (data.valid) {
+      if (response.data && response.data.valid) {
         setPromoApplied(true);
         // Use the discount amount calculated by the server
-        setPromoDiscount(data.discountAmount || 0);
-        showSuccess("Promo Applied", `${data.description}`);
+        setPromoDiscount(response.data.discountAmount || 0);
+        showSuccess("Promo Applied", `${response.data.description}`);
       } else {
-        showError(
-          "Invalid Code",
-          data.error || "The promo code you entered is not valid"
-        );
+        showError("Invalid Code", "The promo code you entered is not valid");
       }
     } catch (error) {
       console.error("Promo code validation error:", error);
@@ -290,6 +282,20 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose }) => {
             const verification = await razorpayService.verifyPayment(response);
 
             if (verification.isValid) {
+              console.log("Payment verified, creating order with:", {
+                userId: user.id,
+                cartItems: cartItems,
+                paymentData: {
+                  payment_id: response.razorpay_payment_id,
+                  payment_order_id: order.id,
+                  payment_signature: response.razorpay_signature,
+                  payment_status: "paid",
+                  payment_method: "razorpay",
+                  currency: "INR",
+                },
+                selectedAddress: selectedAddress,
+              });
+
               // Create order in database using the ordersService
               const createdOrder = await ordersService.createOrder(
                 user.id,
@@ -302,7 +308,7 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose }) => {
                   payment_method: "razorpay",
                   currency: "INR",
                 },
-                shipping
+                selectedAddress
               );
 
               showSuccess(
@@ -600,11 +606,7 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose }) => {
             {/* Promo Code Section */}
             <div className="bg-[#E6D9C5] rounded-lg p-3 sm:p-4">
               <div className="flex items-center space-x-2 mb-3">
-                <Tag
-                  className="text-[#4A5C3D]"
-                  size={16}
-                  className="sm:w-5 sm:h-5"
-                />
+                <Tag className="text-[#4A5C3D] sm:w-5 sm:h-5" size={16} />
                 <span className="text-sm sm:text-base font-semibold text-[#4A5C3D]">
                   ENTER COUPON CODE
                 </span>

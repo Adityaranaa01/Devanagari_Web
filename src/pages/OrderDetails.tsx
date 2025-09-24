@@ -123,6 +123,13 @@ const OrderDetails: React.FC = () => {
     }
 
     try {
+      console.log("🔄 Processing refund for order:", order.id);
+      console.log("💰 Refund details:", {
+        payment_id: order.payment_id,
+        amount: order.total,
+        order_id: order.id,
+      });
+
       // Process refund through Razorpay
       const refund = await razorpayService.processRefund(
         order.payment_id,
@@ -130,6 +137,8 @@ const OrderDetails: React.FC = () => {
         "Order cancelled by customer",
         "normal"
       );
+
+      console.log("✅ Refund processed successfully:", refund);
 
       // Update order in database with refund information
       const refundData = {
@@ -140,13 +149,15 @@ const OrderDetails: React.FC = () => {
         refunded_at: new Date(refund.created_at * 1000).toISOString(),
       };
 
+      console.log("📝 Updating order with refund data:", refundData);
+
       await ordersService.cancelOrder(order.id, refundData);
 
       // Refetch order data from database to ensure it's up to date
       await refetchOrder();
 
       showSuccess(
-        "Order Cancelled",
+        "Order Cancelled & Refund Processed",
         `Order cancelled successfully!\n\nRefund ID: ${
           refund.id
         }\nRefund Amount: ₹${order.total.toFixed(
@@ -157,7 +168,7 @@ const OrderDetails: React.FC = () => {
       // Redirect to orders page after successful cancellation
       setTimeout(() => {
         navigate("/profile");
-      }, 2000);
+      }, 3000);
     } catch (error) {
       console.error("❌ Error processing cancellation:", error);
 
@@ -176,6 +187,8 @@ const OrderDetails: React.FC = () => {
 
       // If refund fails, still cancel the order but without refund
       if (order.payment_status === "paid") {
+        console.log("⚠️ Refund failed, cancelling order without refund");
+
         await ordersService.cancelOrder(order.id);
 
         // Refetch order data from database
@@ -183,15 +196,19 @@ const OrderDetails: React.FC = () => {
 
         showError(
           "Refund Processing Failed",
-          `Order cancelled, but refund processing failed.\n\nError: ${errorMessage}\n\nPlease contact support with Order ID: ${order.id}`
+          `Order cancelled, but refund processing failed.\n\nError: ${errorMessage}\n\nPlease contact support with Order ID: ${order.id} for manual refund processing.`
         );
 
         // Redirect to orders page
         setTimeout(() => {
           navigate("/profile");
-        }, 2000);
+        }, 3000);
       } else {
         // If payment wasn't completed, just cancel the order
+        console.log(
+          "ℹ️ Payment not completed, cancelling order without refund"
+        );
+
         await ordersService.cancelOrder(order.id);
 
         // Refetch order data from database
@@ -567,16 +584,27 @@ const OrderDetails: React.FC = () => {
                       {order.shipping_address.name || "Recipient Name"}
                     </p>
                     <p className="text-gray-600">
-                      {order.shipping_address.address || "Address not provided"}
+                      {order.shipping_address.address_line_1 ||
+                        "Address not provided"}
                     </p>
+                    {order.shipping_address.address_line_2 && (
+                      <p className="text-gray-600">
+                        {order.shipping_address.address_line_2}
+                      </p>
+                    )}
                     <p className="text-gray-600">
                       {order.shipping_address.city},{" "}
                       {order.shipping_address.state}{" "}
-                      {order.shipping_address.zip}
+                      {order.shipping_address.postal_code}
                     </p>
                     <p className="text-gray-600">
                       {order.shipping_address.country}
                     </p>
+                    {order.shipping_address.phone && (
+                      <p className="text-gray-600 font-medium">
+                        Phone: {order.shipping_address.phone}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

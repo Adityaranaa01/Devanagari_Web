@@ -695,6 +695,38 @@ CREATE POLICY "Admins can manage all orders" ON public.orders
         updated_at = NOW()
     WHERE last_login IS NULL;
 
+    -- =====================================================
+    -- 11. STOCK MANAGEMENT FUNCTIONS
+    -- =====================================================
+
+    -- Function to decrement product stock
+    CREATE OR REPLACE FUNCTION decrement_product_stock(product_id UUID, quantity INTEGER)
+    RETURNS VOID AS $$
+    BEGIN
+        UPDATE products 
+        SET stock = stock - quantity 
+        WHERE id = product_id AND stock >= quantity;
+        
+        IF NOT FOUND THEN
+            RAISE EXCEPTION 'Product not found or insufficient stock';
+        END IF;
+    END;
+    $$ LANGUAGE plpgsql;
+
+    -- Function to increment product stock
+    CREATE OR REPLACE FUNCTION increment_product_stock(product_id UUID, quantity INTEGER)
+    RETURNS VOID AS $$
+    BEGIN
+        UPDATE products 
+        SET stock = stock + quantity 
+        WHERE id = product_id;
+        
+        IF NOT FOUND THEN
+            RAISE EXCEPTION 'Product not found';
+        END IF;
+    END;
+    $$ LANGUAGE plpgsql;
+
     -- Database setup complete!
     SELECT 'Database setup complete!' as status;
 

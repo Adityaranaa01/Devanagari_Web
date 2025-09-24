@@ -7,6 +7,7 @@ import React, {
 } from "react";
 import { supabase } from "../lib/supabaseClient";
 import { userService } from "../services/supabase";
+import apiService from "../services/api";
 import type { User, AuthError } from "@supabase/supabase-js";
 
 type AuthUser = {
@@ -200,15 +201,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
           setUser(authUser);
           cacheUser(authUser);
 
+          // Set token for API service
+          if (session.access_token) {
+            apiService.setToken(session.access_token);
+          }
+
           // Ensure user exists in database (non-blocking)
           ensureUserInDatabase(session.user).catch(console.error);
         } else if (event === "SIGNED_OUT" || !session) {
           setUser(null);
           clearCachedUser();
+          apiService.clearToken();
         } else if (session?.user) {
           const authUser = createAuthUser(session.user);
           setUser(authUser);
           cacheUser(authUser);
+
+          // Set token for API service
+          if (session.access_token) {
+            apiService.setToken(session.access_token);
+          }
         }
       } catch (error) {
         console.error("Error in auth state change handler:", error);
@@ -296,6 +308,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     if (!user) return;
 
     try {
+      // Set token for API service
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (session?.access_token) {
+        apiService.setToken(session.access_token);
+      }
+
       const dbUser = await loadUserFromDatabase(user.id);
       if (dbUser) {
         setUser(dbUser);

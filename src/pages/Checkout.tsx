@@ -5,6 +5,7 @@ import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 import { useNotification } from "../context/NotificationContext";
 import razorpayService from "../services/razorpay";
+import apiService from "../services/api";
 import AddressManagement from "../components/AddressManagement";
 import BackButton from "../components/BackButton";
 
@@ -54,28 +55,19 @@ const Checkout = () => {
     }
 
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/promo/validate`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ code: promoCode }),
-        }
-      );
+      const response = await apiService.validatePromoCode(promoCode, subtotal);
 
-      const data = await response.json();
+      if (response.error) {
+        showError("Invalid Code", response.error);
+        return;
+      }
 
-      if (data.valid) {
+      if (response.data && response.data.valid) {
         setPromoApplied(true);
-        setPromoDiscount(Math.round(subtotal * (data.discount / 100)));
-        showSuccess("Promo Applied", `${data.description}`);
+        setPromoDiscount(response.data.discountAmount || 0);
+        showSuccess("Promo Applied", `${response.data.description}`);
       } else {
-        showError(
-          "Invalid Code",
-          data.error || "The promo code you entered is not valid"
-        );
+        showError("Invalid Code", "The promo code you entered is not valid");
       }
     } catch (error) {
       console.error("Promo code validation error:", error);

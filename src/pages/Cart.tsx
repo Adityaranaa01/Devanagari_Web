@@ -305,7 +305,7 @@ const Cart = () => {
         user.id,
         cartItems,
         paymentData,
-        99 // Default shipping charge
+        selectedAddress // Pass the selected address
       );
 
       try {
