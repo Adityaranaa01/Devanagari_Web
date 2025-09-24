@@ -429,14 +429,25 @@ CREATE POLICY "Admins can manage all orders" ON public.orders
     DECLARE
         order_total DECIMAL(10,2);
         order_subtotal DECIMAL(10,2);
+        order_shipping DECIMAL(10,2);
+        order_discount DECIMAL(10,2);
     BEGIN
-        -- Calculate totals for the affected order
-        SELECT 
-            COALESCE(SUM(total_price), 0),
-            COALESCE(SUM(total_price), 0)
-        INTO order_subtotal, order_total
+        -- Calculate subtotal from order items
+        SELECT COALESCE(SUM(total_price), 0)
+        INTO order_subtotal
         FROM public.order_items
         WHERE order_id = COALESCE(NEW.order_id, OLD.order_id);
+        
+        -- Get existing shipping and discount amounts from the order
+        SELECT 
+            COALESCE(shipping_amount, 0),
+            COALESCE(discount_amount, 0)
+        INTO order_shipping, order_discount
+        FROM public.orders
+        WHERE id = COALESCE(NEW.order_id, OLD.order_id);
+        
+        -- Calculate total: subtotal + shipping - discount
+        order_total := order_subtotal + order_shipping - order_discount;
         
         -- Update the order
         UPDATE public.orders

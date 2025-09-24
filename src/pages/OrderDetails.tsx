@@ -15,7 +15,6 @@ import {
   Calendar,
   AlertCircle,
   Download,
-  RotateCcw,
   X,
 } from "lucide-react";
 import { ordersService } from "../services/supabase";
@@ -256,10 +255,6 @@ const OrderDetails: React.FC = () => {
 
   const canCancel = (order: Order) => {
     return order.status === "pending" || order.status === "processing";
-  };
-
-  const canReturn = (order: Order) => {
-    return order.status === "delivered" && order.payment_status === "paid";
   };
 
   const canTrack = (order: Order) => {
@@ -767,21 +762,6 @@ const OrderDetails: React.FC = () => {
                   </button>
                 )}
 
-                {canReturn(order) && (
-                  <button
-                    onClick={() => handleOrderAction("return")}
-                    disabled={actionLoading === "return"}
-                    className="w-full border-2 border-[#4A5C3D] text-[#4A5C3D] py-2 rounded-lg font-semibold hover:bg-[#4A5C3D] hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
-                  >
-                    {actionLoading === "return" ? (
-                      <RefreshCw className="w-4 h-4 animate-spin" />
-                    ) : (
-                      <RotateCcw className="w-4 h-4" />
-                    )}
-                    <span>Request Return</span>
-                  </button>
-                )}
-
                 {canTrack(order) && (
                   <button
                     onClick={() => handleOrderAction("track")}
@@ -824,7 +804,6 @@ const OrderDetails: React.FC = () => {
                     </p>
                     <ul className="text-yellow-700 space-y-1">
                       <li>• Orders can be cancelled within 24 hours</li>
-                      <li>• Returns accepted within 30 days</li>
                       <li>• Contact support for any issues</li>
                     </ul>
                   </div>

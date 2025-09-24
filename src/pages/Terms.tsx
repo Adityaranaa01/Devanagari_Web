@@ -178,30 +178,22 @@ const Terms = () => {
           {/* Section 6 */}
           <section>
             <h2 className="text-2xl font-bold text-[#4A5C3D] mb-4">
-              6. Returns & Refunds
+              6. No Returns Policy
             </h2>
             <div className="space-y-4 text-gray-700">
               <p>
-                Due to the perishable nature of our products, returns are
-                generally not accepted unless:
+                Due to the perishable nature of our products, we do not accept
+                returns or exchanges. All sales are final.
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
-                <li>The product is damaged during delivery,</li>
-                <li>The product delivered is incorrect, or</li>
-                <li>The product is expired at the time of delivery.</li>
-              </ul>
-              <div className="bg-[#E8F5E8] border border-[#C3E6C3] rounded-lg p-4">
-                <p className="font-semibold text-[#2D5A2D] mb-2">
-                  Return/Refund Process:
+              <div className="bg-[#FFF3CD] border border-[#FFEAA7] rounded-lg p-4">
+                <p className="font-semibold text-[#856404] mb-2">
+                  Important Notice:
                 </p>
-                <p className="text-[#2D5A2D]">
-                  For returns or refunds, one has to send a detailed description
-                  mentioning order details and valid reason for return or refund
-                  to our email or WhatsApp.{" "}
-                  <strong>
-                    EXCHANGE will be offered in the first case, and will be
-                    refunded ONLY IF THE PRODUCT IS UNAVAILABLE at the moment.
-                  </strong>
+                <p className="text-[#856404]">
+                  Please review your order carefully before placing it. If you
+                  have any questions about our products, please contact us
+                  before making your purchase. We are committed to providing
+                  high-quality, fresh products and excellent customer service.
                 </p>
               </div>
             </div>
